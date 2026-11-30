@@ -3,11 +3,9 @@ import { APP_STORE_URL } from "@/lib/appStore";
 
 export default function Download() {
   return (
-    <section id="download" className="py-24 lg:py-36" style={{ background: "#2E2E2E" }}>
+    // Darker sage than --color-accent (the App Store screenshot ground) so white body text passes 4.5:1.
+    <section id="download" className="py-24 lg:py-36" style={{ background: "#6C7964" }}>
       <div className="max-w-2xl mx-auto px-6 text-center">
-        <p className="text-accent text-xs font-semibold tracking-[0.25em] uppercase mb-6">
-          Free on the App Store
-        </p>
         <h2
           className="font-headline font-extrabold uppercase leading-none text-white mb-4"
           style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)" }}
@@ -16,9 +14,8 @@ export default function Download() {
           <br />
           Safar.
         </h2>
-        <p className="text-white/50 text-base font-sans mb-10 leading-relaxed">
-          Never lose track of a recommendation again. Track the cities you&apos;ve been, save the
-          places worth returning to, and see where the people you trust actually go.
+        <p className="text-white text-base font-sans mb-10 leading-relaxed">
+          Remember where you&apos;ve been. Know where to go next.
         </p>
 
         <div className="flex justify-center">
@@ -26,7 +23,7 @@ export default function Download() {
             <Image
               src="/app-store-badge.svg"
               alt="Download on the App Store"
-              width={180}
+              width={160}
               height={53}
             />
           </a>
