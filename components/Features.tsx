@@ -21,6 +21,13 @@ const features = [
     alt: "Here Now in Toronto, listing nearby saved spots with their distances",
   },
   {
+    title: "Save from anywhere",
+    description:
+      "Share a place from Apple Maps, a link, a post, or a screenshot. Safar finds it and saves it under the right city.",
+    image: "/screenshots/save.png",
+    alt: "The Save to Safar sheet for St. Lawrence Market in Toronto, with a category, Liked, Disliked, and Bucket List options, and a note field",
+  },
+  {
     title: "Your map",
     description:
       "Every city you've visited and every place you've saved, with notes for next time. Bring your lists from Google Maps or Beli.",
