@@ -17,9 +17,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Safar — The Social Travel Journal",
+  title: "Safar: your travel map and your friends' picks",
   description:
-    "Track every city you visit, log the places you love, and see recommendations from travelers you actually trust.",
+    "Save the places you love, collect picks from friends who've been, and see them all in your next trip. Free on iPhone.",
   // Smart App Banner: shows an "Open/View" banner atop the site in mobile Safari.
   itunes: { appId: APP_STORE_ID },
 };

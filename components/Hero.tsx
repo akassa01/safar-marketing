@@ -15,28 +15,22 @@ export default function Hero() {
       <div className="relative max-w-7xl mx-auto px-6 py-20 lg:py-32 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center w-full">
         {/* Left — text */}
         <div>
-          <p className="text-accent text-xs font-semibold tracking-[0.25em] uppercase mb-6">
-            Available now on iOS
-          </p>
           <h1
             className="font-headline font-extrabold uppercase leading-[0.9] tracking-tight text-dark mb-6"
-            style={{ fontSize: "clamp(3.5rem, 8vw, 6.5rem)" }}
+            style={{ fontSize: "clamp(3.5rem, 6vw, 6rem)" }}
           >
-            Travel is
+            {/* One sentence per line on desktop; each wraps to two short lines on mobile. */}
+            <span className="lg:whitespace-nowrap">Where you&apos;ve been.</span>
             <br />
-            built on
-            <br />
-            trust.
+            <span className="lg:whitespace-nowrap">Where you&apos;re going.</span>
           </h1>
           <p className="text-dark/60 text-lg leading-relaxed mb-8 max-w-md font-sans">
-            <strong>Safar</strong> is built for that reality. Instead of seeing thousands of people&apos;s opinions, only see the ones whose taste you trust.
+            Save the places you love from anywhere, see them on your map, and find them again when
+            you plan your next trip, with picks from friends who&apos;ve been.
           </p>
           <div className="flex lg:justify-start justify-center">
-            <a
-              href={APP_STORE_URL}
-              className="inline-flex items-center gap-2 bg-accent text-white font-medium px-7 py-3.5 rounded-full hover:bg-dark transition-colors text-sm"
-            >
-              Download Now →
+            <a href={APP_STORE_URL} aria-label="Download Safar on the App Store">
+              <img src="/app-store-badge.svg" alt="Download on the App Store" width={160} height={53} />
             </a>
           </div>
         </div>
@@ -47,7 +41,11 @@ export default function Hero() {
             className="relative rounded-[44px] border-[7px] border-dark shadow-2xl -rotate-3 overflow-hidden"
             style={{ width: "260px", background: "#1a1a1a" }}
           >
-            <img src="/screenshots/newleaderboard.png" alt="Safar app" className="w-full block" />
+            <img
+              src="/screenshots/trip.png"
+              alt="Safar Home showing an upcoming Toronto trip with Stay, Eat, and Do rings"
+              className="w-full block"
+            />
           </div>
         </div>
       </div>

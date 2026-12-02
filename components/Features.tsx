@@ -1,24 +1,38 @@
 const features = [
   {
-    number: "01",
-    title: "City Deep Dives",
+    title: "Plan a trip",
     description:
-      "Say goodbye to fragmented notes, lists, and Google Docs. See what your friends did, log the spots you love, and leave notes for future you.",
-    image: "/screenshots/citydetail.png",
+      "Add your dates and see everything for that city in one place: your saves, your friends' picks, and what's left to book.",
+    image: "/screenshots/trip.png",
+    alt: "An upcoming Toronto trip with Stay, Eat, and Do rings and a map of saved spots",
   },
   {
-    number: "02",
-    title: "Your Map",
+    title: "Ask friends who've been",
     description:
-      "Every city you've visited or want to visit, pinned on an interactive world map. Track cities, countries, and continents at a glance.",
-    image: "/screenshots/newhome.png",
+      "Send one link. Friends add their spots from any browser, no app needed, and you save the ones you want.",
+    image: "/screenshots/ask.png",
+    alt: "Three spots from friends, each with a note, waiting to be saved to the trip",
   },
   {
-    number: "03",
-    title: "Community",
+    title: "What's good right here",
     description:
-      "Follow travellers whose taste you actually trust. See where they've been, what they loved, and let their trips inform yours.",
-    image: "/screenshots/newfeed.png",
+      "Away from home, see your saved spots and friends' picks nearby, grouped by neighbourhood.",
+    image: "/screenshots/here-now.png",
+    alt: "Here Now in Toronto, listing nearby saved spots with their distances",
+  },
+  {
+    title: "Save from anywhere",
+    description:
+      "Share a place from Apple Maps, a link, a post, or a screenshot. Safar finds it and saves it under the right city.",
+    image: "/screenshots/save.png",
+    alt: "The Save to Safar sheet for St. Lawrence Market in Toronto, with a category, Liked, Disliked, and Bucket List options, and a note field",
+  },
+  {
+    title: "Your map",
+    description:
+      "Every city you've visited and every place you've saved, with notes for next time. Bring your lists from Google Maps or Beli.",
+    image: "/screenshots/map.png",
+    alt: "A profile with a world map of visited cities and counts of cities and countries",
   },
 ];
 
@@ -31,35 +45,31 @@ export default function Features() {
           Why Safar
         </p>
 
-        {/* 3-column grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
-          {features.map(({ number, title, description, image }) => (
-            <div key={number} className="flex flex-col">
-              {/* Editorial number */}
-              <span
-                className="font-headline font-extrabold text-dark/10 leading-none mb-4 select-none"
-                style={{ fontSize: "clamp(3rem, 5vw, 4rem)" }}
-              >
-                {number}
-              </span>
-
-              {/* Title */}
-              <h3 className="font-headline font-bold uppercase text-dark tracking-tight mb-3 text-3xl">
-                {title}
-              </h3>
-
-              {/* Description */}
-              <p className="text-dark/55 text-base leading-relaxed font-sans mb-8">
-                {description}
-              </p>
-
-              {/* Phone frame */}
-              <div className="mt-auto flex justify-center">
-                <div
-                  className="relative rounded-[36px] border-[6px] border-dark shadow-xl overflow-hidden"
-                  style={{ width: "200px", background: "#1a1a1a" }}
+        {/* One feature per row; the phone alternates sides on desktop and stacks under the text on mobile. */}
+        <div className="flex flex-col gap-24 lg:gap-32">
+          {features.map(({ title, description, image, alt }, i) => (
+            <div
+              key={title}
+              className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center max-w-5xl mx-auto w-full"
+            >
+              <div className={`text-center lg:text-left ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+                <h3
+                  className="font-headline font-extrabold uppercase text-dark tracking-tight leading-[0.95] mb-5"
+                  style={{ fontSize: "clamp(2.25rem, 4vw, 3.5rem)" }}
                 >
-                  <img src={image} alt={title} className="w-full block" />
+                  {title}
+                </h3>
+                <p className="text-dark/60 text-lg leading-relaxed font-sans max-w-md mx-auto lg:mx-0">
+                  {description}
+                </p>
+              </div>
+
+              <div className={`flex justify-center ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+                <div
+                  className="relative rounded-[44px] border-[7px] border-dark shadow-2xl overflow-hidden"
+                  style={{ width: "min(320px, 80vw)", background: "#1a1a1a" }}
+                >
+                  <img src={image} alt={alt} loading="lazy" className="w-full block" />
                 </div>
               </div>
             </div>
