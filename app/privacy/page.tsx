@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         >
           Privacy Policy
         </h1>
-        <p className="text-white/40 text-sm mb-12">Last updated: June 6, 2026</p>
+        <p className="text-white/40 text-sm mb-12">Last updated: December 31, 2026</p>
 
         <Section title="Overview">
           Safar (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) is a travel tracking and
@@ -38,30 +38,52 @@ export default function PrivacyPage() {
             Safar users.
           </SubSection>
           <SubSection title="Travel Data">
-            We store the cities you mark as visited or add to your bucket list, your ratings and
-            notes for those cities, and places (restaurants, hotels, activities, etc.) you save
-            within those cities.
+            We store the cities you mark as visited or add to your bucket list, places (restaurants,
+            hotels, activities, etc.) you save within those cities, and any notes you add.
+          </SubSection>
+          <SubSection title="Trips">
+            We store the dates of trips you plan and any private address you add for where you are
+            staying. Your trips and private addresses are visible only to you.
+          </SubSection>
+          <SubSection title="Location (optional)">
+            With your permission, Safar uses your location to find places near you and to work out
+            which city you are in. Your coordinates are sent to our server to find the nearest city,
+            and we do not store them. If you turn on alerts for nearby saved places, Safar also uses
+            your location in the background while you travel.
           </SubSection>
           <SubSection title="Social Activity">
             We store follows, likes, and comments you create. Trip posts generated when you mark a
             city as visited are visible to your followers.
           </SubSection>
-          <SubSection title="Phone Number">
-            You may optionally provide your phone number to help others find you via the &ldquo;Find
-            Friends&rdquo; feature. We store a hashed version of your number for matching and, if
-            provided, the number itself on your profile. Your phone number is never shared with other
-            users or third parties beyond what is described in this policy.
+          <SubSection title="Phone Number (optional)">
+            You may provide your phone number to help friends find you via the &ldquo;Find
+            Friends&rdquo; feature. Your number is hashed on your device, and only the hash is
+            stored. It is never shown on your profile or shared with other users.
           </SubSection>
           <SubSection title="Contacts (optional)">
             With your permission, we read phone numbers and email addresses from your device contacts
             to identify which of your contacts are also on Safar. These phone numbers and email
             addresses are hashed on your device before being sent to our servers; raw contact data is
-            never transmitted or stored. You can revoke this permission at any time in your device
-            Settings.
+            never transmitted or stored. Hashes of contacts who are not on Safar are kept so that we
+            can tell you when they join. They are deleted 60 days after your contacts were last
+            synced. You can revoke this permission at any time in your device Settings.
           </SubSection>
-          <SubSection title="Usage Data">
-            We may collect basic app usage information (e.g., crash logs, session replays) to
-            improve the app. Text inputs are masked in session recordings. We do not sell this data.
+          <SubSection title="Usage Data and Screen Recordings">
+            We use PostHog to understand how Safar is used and to fix problems. PostHog receives the
+            features you use and the actions you take, including the cities you add, along with your
+            account ID, device type, app version, language, time zone, and an approximate location
+            estimated from your IP address. It also records app screens, including taps and
+            scrolling. Recordings are set up to cover text, photos, and maps before they leave your
+            device. Analytics events do not include your notes, photos, or search text. If you
+            request a missing city, the city name you enter is included. We do not sell this data.
+          </SubSection>
+          <SubSection title="Crash Reports">
+            If Safar crashes, a report is sent to PostHog the next time you open the app. It includes
+            technical details about the crash and your device, and it is linked to your account ID.
+          </SubSection>
+          <SubSection title="Your Choice">
+            You can turn off analytics, screen recordings, and crash reports on each device in the
+            app under Edit Profile &gt; Privacy &gt; Share usage analytics.
           </SubSection>
         </Section>
 
@@ -92,9 +114,8 @@ export default function PrivacyPage() {
               processes your authentication.
             </li>
             <li>
-              <strong className="text-white">PostHog</strong> — we use PostHog for product analytics
-              and session replay to understand how the app is used and fix issues. Text inputs are
-              masked in all recordings. See{" "}
+              <strong className="text-white">PostHog</strong> — provides our analytics, screen
+              recordings, and crash reports. PostHog processes this data in the United States. See{" "}
               <a
                 href="https://posthog.com/privacy"
                 target="_blank"
@@ -118,13 +139,21 @@ export default function PrivacyPage() {
         </Section>
 
         <Section title="Data Retention & Deletion">
-          We retain your data as long as your account is active. You can delete your account at any
-          time by contacting us at{" "}
+          We retain your data as long as your account is active. Screen recordings are kept for up to
+          30 days and analytics events for up to 1 year. You can delete your account at any time in
+          the app under Edit Profile. Upon deletion, your profile, profile photo, cities, places,
+          posts, and social data will be permanently removed. If you reported content, we keep the
+          report without your account attached. To have analytics data linked to your account deleted
+          sooner, or if you cannot use the app, contact us at{" "}
           <a href="mailto:support@getsafar.ca" className="underline text-white/80 hover:text-white">
             support@getsafar.ca
           </a>
-          . Upon deletion, your profile, cities, places, posts, and social data will be permanently
-          removed.
+          .
+        </Section>
+
+        <Section title="Children">
+          Safar is for people aged 13 and older, or younger with a parent or guardian&rsquo;s
+          agreement.
         </Section>
 
         <Section title="Security">
