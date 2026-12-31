@@ -9,5 +9,5 @@ export const alt = "A place shared on Safar";
  * query, so this can't name the place. The link's title does.
  */
 export default function OgImage() {
-  return ogImage({ title: "A place worth visiting" });
+  return ogImage({ title: "A place worth visiting", category: "other" });
 }

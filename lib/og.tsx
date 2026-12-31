@@ -8,6 +8,8 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { CATEGORY_COLORS, type CategoryKey } from "@/lib/placeCategories";
+import { CATEGORY_ICON_PATHS } from "@/lib/placeIcons";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -121,6 +123,60 @@ function OgFrame({
   );
 }
 
+/** A category's color washed over the card, a large faint icon, and the icon's badge. */
+function PlaceArt({ category }: { category: CategoryKey }) {
+  const color = CATEGORY_COLORS[category];
+  const path = CATEGORY_ICON_PATHS[category];
+  return (
+    // ImageResponse ignores `inset`, so give the size.
+    <div style={{ position: "absolute", top: 0, left: 0, ...OG_SIZE, display: "flex" }}>
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          ...OG_SIZE,
+          backgroundColor: color,
+          opacity: 0.13,
+        }}
+      />
+      <svg
+        viewBox="0 0 256 256"
+        width={520}
+        height={520}
+        style={{
+          position: "absolute",
+          top: -70,
+          right: -50,
+          opacity: 0.22,
+          transform: "rotate(12deg)",
+        }}
+      >
+        <path d={path} fill={color} />
+      </svg>
+      <div
+        style={{
+          position: "absolute",
+          top: 48,
+          left: 48,
+          width: 128,
+          height: 128,
+          borderRadius: 64,
+          backgroundColor: color,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <svg viewBox="0 0 256 256" width={72} height={72}>
+          {/* White is too faint on yellow. */}
+          <path d={path} fill={category === "shop" ? COLORS.charcoal : "#ffffff"} />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
 const TITLE_LIMIT = 90;
 
 /** The preview image every shared link uses: up to three lines of text and the wordmark. */
@@ -129,11 +185,14 @@ export async function ogImage({
   title,
   detail,
   coordinates = [],
+  category,
 }: {
   leadIn?: string | null;
   title: string;
   detail?: string | null;
   coordinates?: { latitude: number; longitude: number }[];
+  /** Draws the card in this category's color, with its icon. For places. */
+  category?: CategoryKey;
 }): Promise<ImageResponse> {
   const shown =
     title.length > TITLE_LIMIT ? `${title.slice(0, TITLE_LIMIT).trimEnd()}…` : title;
@@ -141,6 +200,7 @@ export async function ogImage({
     (
       <OgFrame wordmark={await loadWordmark()}>
         <DotMap coordinates={coordinates} />
+        {category && <PlaceArt category={category} />}
         <div
           style={{
             display: "flex",
@@ -154,7 +214,7 @@ export async function ogImage({
             <div
               style={{
                 fontSize: 40,
-                color: COLORS.sageMuted,
+                color: category ? COLORS.charcoal : COLORS.sageMuted,
                 fontWeight: 700,
                 display: "flex",
               }}
@@ -175,7 +235,7 @@ export async function ogImage({
             <div
               style={{
                 fontSize: 32,
-                color: COLORS.sage,
+                color: category ? COLORS.charcoal : COLORS.sage,
                 fontWeight: 700,
                 display: "flex",
               }}
