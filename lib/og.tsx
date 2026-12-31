@@ -9,7 +9,6 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { CATEGORY_COLORS, type CategoryKey } from "@/lib/placeCategories";
-import { CATEGORY_ICON_PATHS } from "@/lib/placeIcons";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -123,10 +122,9 @@ function OgFrame({
   );
 }
 
-/** A category's color washed over the card, a large faint icon, and the icon's badge. */
+/** The app's white-ringed map dot, drawn huge in the place's category color. */
 function PlaceArt({ category }: { category: CategoryKey }) {
   const color = CATEGORY_COLORS[category];
-  const path = CATEGORY_ICON_PATHS[category];
   return (
     // ImageResponse ignores `inset`, so give the size.
     <div style={{ position: "absolute", top: 0, left: 0, ...OG_SIZE, display: "flex" }}>
@@ -137,42 +135,21 @@ function PlaceArt({ category }: { category: CategoryKey }) {
           left: 0,
           ...OG_SIZE,
           backgroundColor: color,
-          opacity: 0.13,
+          opacity: 0.2,
         }}
       />
-      <svg
-        viewBox="0 0 256 256"
-        width={520}
-        height={520}
-        style={{
-          position: "absolute",
-          top: -70,
-          right: -50,
-          opacity: 0.22,
-          transform: "rotate(12deg)",
-        }}
-      >
-        <path d={path} fill={color} />
-      </svg>
       <div
         style={{
           position: "absolute",
-          top: 48,
-          left: 48,
-          width: 128,
-          height: 128,
-          borderRadius: 64,
+          top: -170,
+          right: -110,
+          width: 600,
+          height: 600,
+          borderRadius: 300,
           backgroundColor: color,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          border: "44px solid #ffffff",
         }}
-      >
-        <svg viewBox="0 0 256 256" width={72} height={72}>
-          {/* White is too faint on yellow. */}
-          <path d={path} fill={category === "shop" ? COLORS.charcoal : "#ffffff"} />
-        </svg>
-      </div>
+      />
     </div>
   );
 }
@@ -191,9 +168,10 @@ export async function ogImage({
   title: string;
   detail?: string | null;
   coordinates?: { latitude: number; longitude: number }[];
-  /** Draws the card in this category's color, with its icon. For places. */
+  /** Draws the card in this category's color. For places. */
   category?: CategoryKey;
 }): Promise<ImageResponse> {
+  const isLong = title.length > 40;
   const shown =
     title.length > TITLE_LIMIT ? `${title.slice(0, TITLE_LIMIT).trimEnd()}…` : title;
   return new ImageResponse(
@@ -205,8 +183,8 @@ export async function ogImage({
           style={{
             display: "flex",
             flexDirection: "column",
-            // The right margin keeps a long name clear of the wordmark.
-            margin: "auto 256px 48px 48px",
+            // The right margin keeps a long name clear of the wordmark, and of the dot.
+            margin: `auto ${category && isLong ? 510 : 256}px 48px 48px`,
             gap: 8,
           }}
         >
@@ -224,7 +202,7 @@ export async function ogImage({
           )}
           <div
             style={{
-              fontSize: shown.length > 40 ? 56 : 72,
+              fontSize: !isLong ? 72 : category ? 46 : 56,
               fontWeight: 800,
               display: "flex",
             }}
