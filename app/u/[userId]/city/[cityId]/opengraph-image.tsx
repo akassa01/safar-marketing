@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { COLORS, DotMap, OG_SIZE, OgFrame } from "@/lib/og";
+import { COLORS, DotMap, OG_SIZE, OgFrame, loadWordmark } from "@/lib/og";
 import { getSharedTrip } from "@/lib/sharedTrip";
 
 export const size = OG_SIZE;
@@ -31,33 +31,36 @@ export default async function OgImage({
 
   const cityLine = trip
     ? [trip.cityName, trip.country].filter(Boolean).join(", ")
-    : "Safar";
+    : "Places worth returning to";
   const leadIn = trip?.sharerName
     ? `${trip.sharerName}'s guide to`
     : "A guide to";
 
   return new ImageResponse(
     (
-      <OgFrame>
+      <OgFrame wordmark={await loadWordmark()}>
         <DotMap coordinates={coordinates} />
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            margin: "auto 48px 48px",
+            // The right margin keeps a long name clear of the wordmark.
+            margin: "auto 256px 48px 48px",
             gap: 8,
           }}
         >
-          <div
-            style={{
-              fontSize: 40,
-              color: COLORS.sageMuted,
-              fontWeight: 700,
-              display: "flex",
-            }}
-          >
-            {trip ? leadIn : "Places worth returning to"}
-          </div>
+          {trip && (
+            <div
+              style={{
+                fontSize: 40,
+                color: COLORS.sageMuted,
+                fontWeight: 700,
+                display: "flex",
+              }}
+            >
+              {leadIn}
+            </div>
+          )}
           <div style={{ fontSize: 72, fontWeight: 800, display: "flex" }}>
             {cityLine}
           </div>

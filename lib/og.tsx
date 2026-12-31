@@ -5,6 +5,9 @@
  * dotted world map from city / place coordinates (equirectangular projection).
  */
 
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
 export const OG_SIZE = { width: 1200, height: 630 };
 
 export const COLORS = {
@@ -72,7 +75,25 @@ export function DotMap({
   );
 }
 
-export function OgFrame({ children }: { children: React.ReactNode }) {
+/**
+ * The app's wordmark. The file is exactly this size, because ImageResponse leaves
+ * rough edges when it scales an image down.
+ */
+const WORDMARK = { width: 160, height: 72 };
+
+/** Reads the wordmark as a data URL, because ImageResponse can't load a relative path. */
+export async function loadWordmark(): Promise<string> {
+  const file = await readFile(join(process.cwd(), "public/og-wordmark.png"), "base64");
+  return `data:image/png;base64,${file}`;
+}
+
+export function OgFrame({
+  children,
+  wordmark,
+}: {
+  children: React.ReactNode;
+  wordmark: string;
+}) {
   return (
     <div
       style={{
@@ -87,23 +108,14 @@ export function OgFrame({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-      <div
-        style={{
-          position: "absolute",
-          bottom: 36,
-          right: 48,
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          fontSize: 30,
-          fontWeight: 700,
-          color: COLORS.sage,
-          textTransform: "uppercase",
-          letterSpacing: 2,
-        }}
-      >
-        Safar
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={wordmark}
+        alt="Safar"
+        width={WORDMARK.width}
+        height={WORDMARK.height}
+        style={{ position: "absolute", bottom: 48, right: 48 }}
+      />
     </div>
   );
 }
