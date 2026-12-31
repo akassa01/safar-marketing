@@ -48,8 +48,9 @@ export default function PrivacyPage() {
           <SubSection title="Location (optional)">
             With your permission, Safar uses your location to find places near you and to work out
             which city you are in. Your coordinates are sent to our server to find the nearest city,
-            and we do not store them. If you turn on alerts for nearby saved places, Safar also uses
-            your location in the background while you travel.
+            and we do not store them. If you turn on nearby alerts, Safar also uses your location in
+            the background, in any city and even when the app is closed, to tell you when you are
+            near a place you saved.
           </SubSection>
           <SubSection title="Social Activity">
             We store follows, likes, and comments you create. Trip posts generated when you mark a
