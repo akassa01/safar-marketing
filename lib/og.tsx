@@ -5,6 +5,11 @@
  * dotted world map from city / place coordinates (equirectangular projection).
  */
 
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { ImageResponse } from "next/og";
+import { CATEGORY_COLORS, type CategoryKey } from "@/lib/placeCategories";
+
 export const OG_SIZE = { width: 1200, height: 630 };
 
 export const COLORS = {
@@ -25,7 +30,7 @@ export function projectCoordinate(
   return { x, y };
 }
 
-export function DotMap({
+function DotMap({
   coordinates,
   width = 1200,
   height = 630,
@@ -72,7 +77,25 @@ export function DotMap({
   );
 }
 
-export function OgFrame({ children }: { children: React.ReactNode }) {
+/**
+ * The app's wordmark. The file is exactly this size, because ImageResponse leaves
+ * rough edges when it scales an image down.
+ */
+const WORDMARK = { width: 160, height: 72 };
+
+/** Reads the wordmark as a data URL, because ImageResponse can't load a relative path. */
+async function loadWordmark(): Promise<string> {
+  const file = await readFile(join(process.cwd(), "public/og-wordmark.png"), "base64");
+  return `data:image/png;base64,${file}`;
+}
+
+function OgFrame({
+  children,
+  wordmark,
+}: {
+  children: React.ReactNode;
+  wordmark: string;
+}) {
   return (
     <div
       style={{
@@ -87,23 +110,120 @@ export function OgFrame({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={wordmark}
+        alt="Safar"
+        width={WORDMARK.width}
+        height={WORDMARK.height}
+        style={{ position: "absolute", bottom: 48, right: 48 }}
+      />
+    </div>
+  );
+}
+
+/** The app's white-ringed map dot, drawn huge in the place's category color. */
+function PlaceArt({ category }: { category: CategoryKey }) {
+  const color = CATEGORY_COLORS[category];
+  return (
+    // ImageResponse ignores `inset`, so give the size.
+    <div style={{ position: "absolute", top: 0, left: 0, ...OG_SIZE, display: "flex" }}>
       <div
         style={{
           position: "absolute",
-          bottom: 36,
-          right: 48,
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          fontSize: 30,
-          fontWeight: 700,
-          color: COLORS.sage,
-          textTransform: "uppercase",
-          letterSpacing: 2,
+          top: 0,
+          left: 0,
+          ...OG_SIZE,
+          backgroundColor: color,
+          opacity: 0.2,
         }}
-      >
-        Safar
-      </div>
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: -170,
+          right: -110,
+          width: 600,
+          height: 600,
+          borderRadius: 300,
+          backgroundColor: color,
+          border: "44px solid #ffffff",
+        }}
+      />
     </div>
+  );
+}
+
+const TITLE_LIMIT = 90;
+
+/** The preview image every shared link uses: up to three lines of text and the wordmark. */
+export async function ogImage({
+  leadIn,
+  title,
+  detail,
+  coordinates = [],
+  category,
+}: {
+  leadIn?: string | null;
+  title: string;
+  detail?: string | null;
+  coordinates?: { latitude: number; longitude: number }[];
+  /** Draws the card in this category's color. For places. */
+  category?: CategoryKey;
+}): Promise<ImageResponse> {
+  const isLong = title.length > 40;
+  const shown =
+    title.length > TITLE_LIMIT ? `${title.slice(0, TITLE_LIMIT).trimEnd()}…` : title;
+  return new ImageResponse(
+    (
+      <OgFrame wordmark={await loadWordmark()}>
+        <DotMap coordinates={coordinates} />
+        {category && <PlaceArt category={category} />}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            // The right margin keeps a long name clear of the wordmark, and of the dot.
+            margin: `auto ${category && isLong ? 510 : 256}px 48px 48px`,
+            gap: 8,
+          }}
+        >
+          {leadIn && (
+            <div
+              style={{
+                fontSize: 40,
+                color: category ? COLORS.charcoal : COLORS.sageMuted,
+                fontWeight: 700,
+                display: "flex",
+              }}
+            >
+              {leadIn}
+            </div>
+          )}
+          <div
+            style={{
+              fontSize: !isLong ? 72 : category ? 46 : 56,
+              fontWeight: 800,
+              display: "flex",
+            }}
+          >
+            {shown}
+          </div>
+          {detail && (
+            <div
+              style={{
+                fontSize: 32,
+                color: category ? COLORS.charcoal : COLORS.sage,
+                fontWeight: 700,
+                display: "flex",
+              }}
+            >
+              {detail}
+            </div>
+          )}
+        </div>
+      </OgFrame>
+    ),
+    OG_SIZE,
   );
 }
