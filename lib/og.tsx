@@ -7,6 +7,7 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { ImageResponse } from "next/og";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -28,7 +29,7 @@ export function projectCoordinate(
   return { x, y };
 }
 
-export function DotMap({
+function DotMap({
   coordinates,
   width = 1200,
   height = 630,
@@ -82,12 +83,12 @@ export function DotMap({
 const WORDMARK = { width: 160, height: 72 };
 
 /** Reads the wordmark as a data URL, because ImageResponse can't load a relative path. */
-export async function loadWordmark(): Promise<string> {
+async function loadWordmark(): Promise<string> {
   const file = await readFile(join(process.cwd(), "public/og-wordmark.png"), "base64");
   return `data:image/png;base64,${file}`;
 }
 
-export function OgFrame({
+function OgFrame({
   children,
   wordmark,
 }: {
@@ -117,5 +118,74 @@ export function OgFrame({
         style={{ position: "absolute", bottom: 48, right: 48 }}
       />
     </div>
+  );
+}
+
+const TITLE_LIMIT = 90;
+
+/** The preview image every shared link uses: up to three lines of text and the wordmark. */
+export async function ogImage({
+  leadIn,
+  title,
+  detail,
+  coordinates = [],
+}: {
+  leadIn?: string | null;
+  title: string;
+  detail?: string | null;
+  coordinates?: { latitude: number; longitude: number }[];
+}): Promise<ImageResponse> {
+  const shown =
+    title.length > TITLE_LIMIT ? `${title.slice(0, TITLE_LIMIT).trimEnd()}…` : title;
+  return new ImageResponse(
+    (
+      <OgFrame wordmark={await loadWordmark()}>
+        <DotMap coordinates={coordinates} />
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            // The right margin keeps a long name clear of the wordmark.
+            margin: "auto 256px 48px 48px",
+            gap: 8,
+          }}
+        >
+          {leadIn && (
+            <div
+              style={{
+                fontSize: 40,
+                color: COLORS.sageMuted,
+                fontWeight: 700,
+                display: "flex",
+              }}
+            >
+              {leadIn}
+            </div>
+          )}
+          <div
+            style={{
+              fontSize: shown.length > 40 ? 56 : 72,
+              fontWeight: 800,
+              display: "flex",
+            }}
+          >
+            {shown}
+          </div>
+          {detail && (
+            <div
+              style={{
+                fontSize: 32,
+                color: COLORS.sage,
+                fontWeight: 700,
+                display: "flex",
+              }}
+            >
+              {detail}
+            </div>
+          )}
+        </div>
+      </OgFrame>
+    ),
+    OG_SIZE,
   );
 }
