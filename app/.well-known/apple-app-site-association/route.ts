@@ -12,6 +12,7 @@ const AASA = {
         components: [
           { "/": "/u/*/city/*", comment: "Shared city — opens the sharer's trip" },
           { "/": "/place/*", comment: "Shared place (catalog id) — opens the place sheet" },
+          { "/": "/i/*", comment: "Friend invite — opens the connect sheet" },
           { "/": "/place", comment: "Shared place (name+coords fallback) — opens the place sheet" },
         ],
       },
