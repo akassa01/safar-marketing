@@ -8,6 +8,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { worldSvg } from "@/lib/worldMap";
 import { CATEGORY_COLORS, type CategoryKey } from "@/lib/placeCategories";
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -163,6 +164,7 @@ export async function ogImage({
   detail,
   coordinates = [],
   category,
+  visitedCountries,
 }: {
   leadIn?: string | null;
   title: string;
@@ -170,6 +172,8 @@ export async function ogImage({
   coordinates?: { latitude: number; longitude: number }[];
   /** Draws the card in this category's color. For places. */
   category?: CategoryKey;
+  /** Draws the world with these countries in green, above the text. */
+  visitedCountries?: string[];
 }): Promise<ImageResponse> {
   const isLong = title.length > 40;
   const shown =
@@ -179,6 +183,16 @@ export async function ogImage({
       <OgFrame wordmark={await loadWordmark()}>
         <DotMap coordinates={coordinates} />
         {category && <PlaceArt category={category} />}
+        {visitedCountries && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={`data:image/svg+xml;base64,${Buffer.from(worldSvg(visitedCountries)).toString("base64")}`}
+            alt=""
+            width={800}
+            height={440}
+            style={{ position: "absolute", top: 8, left: 200 }}
+          />
+        )}
         <div
           style={{
             display: "flex",
