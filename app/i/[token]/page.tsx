@@ -86,7 +86,7 @@ export default async function InvitePage({ params }: { params: Params }) {
           <h1 className="text-balance break-words font-headline text-4xl font-extrabold uppercase leading-none tracking-tight sm:text-5xl">
             {invite.name} wants to compare maps
           </h1>
-          <p className="text-muted">You&apos;ll follow each other when you connect.</p>
+          <p className="text-muted">Follow {invite.name} to see their cities and places.</p>
         </header>
 
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -111,7 +111,7 @@ export default async function InvitePage({ params }: { params: Params }) {
 
         <ol className="flex flex-col gap-3.5">
           <Step number={1}>Get Safar from the App Store on your iPhone</Step>
-          <Step number={2}>Come back here and connect with {invite.name}</Step>
+          <Step number={2}>Come back here and follow {invite.name}</Step>
         </ol>
 
         <div className="flex flex-col gap-3">
@@ -125,7 +125,7 @@ export default async function InvitePage({ params }: { params: Params }) {
             href={`safar://invite/${token}`}
             className="rounded-full border border-dark/20 px-6 py-4 text-center font-semibold transition-colors hover:bg-dark/5"
           >
-            I have it, connect us
+            I have it, follow {invite.name}
           </a>
         </div>
       </main>
