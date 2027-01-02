@@ -75,12 +75,20 @@ export default function AskForm({ token, requesterName, cityName, center }: Prop
   const lng = center?.lng;
 
   useEffect(() => {
+    let active = true;
     try {
       const saved = localStorage.getItem(NAME_KEY);
-      if (saved) setName(saved.slice(0, 60));
+      if (saved) {
+        queueMicrotask(() => {
+          if (active) setName(saved.slice(0, 60));
+        });
+      }
     } catch {
       // Storage can be blocked. The form works without it.
     }
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {

@@ -15,9 +15,6 @@ export default function Hero() {
       <div className="relative max-w-7xl mx-auto px-6 py-20 lg:py-32 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center w-full">
         {/* Left — text */}
         <div>
-          <p className="text-accent text-xs font-semibold tracking-[0.25em] uppercase mb-4">
-            Safar - Travel Map &amp; Trip Planner for iPhone
-          </p>
           <h1
             className="font-headline font-extrabold uppercase leading-[0.9] tracking-tight text-dark mb-6"
             style={{ fontSize: "clamp(3.5rem, 6vw, 6rem)" }}

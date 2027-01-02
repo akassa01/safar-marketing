@@ -12,14 +12,11 @@ export default function Reviews() {
   return (
     <section className="bg-background pb-24 lg:pb-36">
       <div className="max-w-6xl mx-auto px-6">
-        <p className="text-accent text-xs font-semibold tracking-[0.25em] uppercase text-center mb-4">
-          From the App Store
-        </p>
         <h2
           className="font-headline font-extrabold uppercase text-dark tracking-tight text-center leading-none mb-14"
           style={{ fontSize: "clamp(2.25rem, 4vw, 3.5rem)" }}
         >
-          5.0 out of 5
+          5.0 out of 5 on the App Store
         </h2>
 
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">

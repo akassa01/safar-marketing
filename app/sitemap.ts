@@ -1,14 +1,22 @@
 import type { MetadataRoute } from "next";
+import { LANDING_PAGES } from "@/lib/landingPages";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
   return [
     {
       url: SITE_URL,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
     },
+    ...LANDING_PAGES.map((page) => ({
+      url: `${SITE_URL}/${page.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${SITE_URL}/privacy`,
       lastModified: new Date("2026-06-06"),
