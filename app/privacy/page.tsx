@@ -1,9 +1,25 @@
 import type { Metadata } from "next";
-import Link from "next/link"
+import Link from "next/link";
+import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Safar",
-  description: "Privacy policy for the Safar app.",
+  title: "Privacy Policy | Safar",
+  description: "Privacy policy for the Safar iOS travel map and trip planner app.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    url: "/privacy",
+    title: "Privacy Policy | Safar",
+    description: "Privacy policy for the Safar iOS travel map and trip planner app.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Safar: where you've been, where you're going" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | Safar",
+    description: "Privacy policy for the Safar iOS travel map and trip planner app.",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function PrivacyPage() {

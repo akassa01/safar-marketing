@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import "./globals.css";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/next";
 import { APP_STORE_ID } from "@/lib/appStore";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-barlow-condensed",
@@ -17,9 +18,17 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Safar: your travel map and your friends' picks",
-  description:
-    "Save the places you love, collect picks from friends who've been, and see them all in your next trip. Free on iPhone.",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
   // Smart App Banner: shows an "Open/View" banner atop the site in mobile Safari.
   itunes: { appId: APP_STORE_ID },
 };

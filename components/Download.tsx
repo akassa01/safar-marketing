@@ -10,7 +10,7 @@ export default function Download() {
           className="font-headline font-extrabold uppercase leading-none text-white mb-4"
           style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)" }}
         >
-          Download
+          Download{" "}
           <br />
           Safar.
         </h2>

@@ -1,9 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Terms of Use — Safar",
+  title: "Terms of Use | Safar",
   description: "Terms of use and end user license agreement for the Safar app.",
+  alternates: { canonical: "/terms" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    url: "/terms",
+    title: "Terms of Use | Safar",
+    description: "Terms of use and end user license agreement for the Safar app.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Safar: where you've been, where you're going" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Use | Safar",
+    description: "Terms of use and end user license agreement for the Safar app.",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function TermsPage() {

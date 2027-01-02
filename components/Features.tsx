@@ -41,9 +41,9 @@ export default function Features() {
     <section className="bg-background py-24 lg:py-36">
       <div className="max-w-7xl mx-auto px-6">
         {/* Section label */}
-        <p className="text-accent text-xs font-semibold tracking-[0.25em] uppercase text-center mb-16">
+        <h2 className="text-accent text-xs font-semibold tracking-[0.25em] uppercase text-center mb-16">
           Why Safar
-        </p>
+        </h2>
 
         {/* One feature per row; the phone alternates sides on desktop and stacks under the text on mobile. */}
         <div className="flex flex-col gap-24 lg:gap-32">

@@ -1,18 +1,4 @@
-// Verbatim App Store reviews. Update them by hand when better ones come in.
-const reviews = [
-  {
-    quote: "i love to travel and to learn about other people's travels so this is the perfect way to do both :)",
-    author: "flipfaizan",
-  },
-  {
-    quote: "Currently looking through all my friend's recs for my next trips",
-    author: "jenakm",
-  },
-  {
-    quote: "Maybe the best app I've ever used",
-    author: "bellybubjoe",
-  },
-];
+import { APP_REVIEWS } from "@/lib/site";
 
 function Stars() {
   return (
@@ -37,7 +23,7 @@ export default function Reviews() {
         </h2>
 
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {reviews.map(({ quote, author }) => (
+          {APP_REVIEWS.map(({ quote, author }) => (
             <li key={author} className="bg-white rounded-3xl p-8 flex flex-col gap-5 shadow-sm">
               <Stars />
               <blockquote className="text-dark text-lg leading-relaxed font-sans flex-1">
