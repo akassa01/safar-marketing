@@ -5,7 +5,7 @@ import Features from "@/components/Features";
 import Reviews from "@/components/Reviews";
 import Download from "@/components/Download";
 import Footer from "@/components/Footer";
-import { APP_STORE_URL } from "@/lib/appStore";
+import { APP_STORE_CANONICAL_URL } from "@/lib/appStore";
 import {
   APP_REVIEWS,
   APP_SCREENSHOTS,
@@ -39,7 +39,7 @@ const jsonLd = {
       url: SITE_URL,
       logo: `${SITE_URL}/logo.png`,
       email: SUPPORT_EMAIL,
-      sameAs: [APP_STORE_URL],
+      sameAs: [APP_STORE_CANONICAL_URL],
     },
     {
       "@type": "WebSite",
@@ -58,9 +58,9 @@ const jsonLd = {
       operatingSystem: "iOS",
       applicationCategory: "TravelApplication",
       url: SITE_URL,
-      downloadUrl: APP_STORE_URL,
-      installUrl: APP_STORE_URL,
-      sameAs: APP_STORE_URL,
+      downloadUrl: APP_STORE_CANONICAL_URL,
+      installUrl: APP_STORE_CANONICAL_URL,
+      sameAs: APP_STORE_CANONICAL_URL,
       description: SITE_DESCRIPTION,
       screenshot: [...APP_SCREENSHOTS],
       offers: {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import CampaignLinkRewriter from "@/components/CampaignLinkRewriter";
 import { APP_STORE_ID } from "@/lib/appStore";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
@@ -44,7 +45,8 @@ export default function RootLayout({
         className={`${barlowCondensed.variable} ${inter.variable} antialiased`}
       >
         {children}
-		<Analytics/>
+        <CampaignLinkRewriter />
+        <Analytics />
       </body>
     </html>
   );

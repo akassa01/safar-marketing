@@ -266,9 +266,14 @@ export default function AskForm({ token, requesterName, cityName, center }: Prop
           Add another spot
         </button>
         <div className="mt-8 flex flex-col items-center gap-3 border-t border-dark/10 pt-6">
-          <p className="text-sm text-muted">Keep your own map on Safar</p>
-          <a href={APP_STORE_URL} aria-label="Download Safar on the App Store">
-            <Image src="/app-store-badge.svg" alt="Download on the App Store" width={128} height={43} />
+          <p className="font-headline text-xl font-extrabold uppercase tracking-tight">
+            Planning a trip too?
+          </p>
+          <p className="max-w-xs text-sm text-muted">
+            Ask your friends the same way and keep every spot on your own travel map. Free on iPhone.
+          </p>
+          <a href={APP_STORE_URL} aria-label="Download Safar on the App Store" className="mt-1">
+            <Image src="/app-store-badge.svg" alt="Download on the App Store" width={140} height={47} />
           </a>
         </div>
       </section>
