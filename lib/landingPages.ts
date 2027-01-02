@@ -60,7 +60,7 @@ export const LANDING_PAGES: readonly LandingPageConfig[] = [
     benefits: [
       {
         title: "Grouped by city automatically",
-        body: "Paste a Google Maps link, export a Takeout CSV, or drop in a list of spots. Safar sorts every place under the right city so you never dig through one giant list of pins again.",
+        body: "Import a Google Takeout CSV (or unzipped Takeout folder), share a Google Maps place link, or paste a list of spots. Safar sorts every place under the right city so you never dig through one giant list of pins again.",
       },
       {
         title: "Visited vs. want to go stays clean",
@@ -73,13 +73,13 @@ export const LANDING_PAGES: readonly LandingPageConfig[] = [
     ],
     stepsHeading: "How to import your Google Maps lists",
     stepsIntro:
-      "One import screen handles Google Maps links, Takeout CSVs, and pasted lists with no setup wizard.",
+      "One import screen handles Google Takeout CSVs, unzipped Takeout folders, place links, and pasted lists with no setup wizard.",
     stepsImage: "/screenshots/trip.png",
     stepsAlt: "A Toronto trip in Safar showing Stay, Eat, and Do rings and a city map of saved spots",
     steps: [
       {
-        title: "Export or copy your Google Maps list",
-        body: "Download your Saved Places CSV from Google Takeout, or copy a Google Maps list link or list of spot names directly on your iPhone.",
+        title: "Export your Google Maps list",
+        body: "Download your Saved Places CSV from Google Takeout (or keep the unzipped Takeout folder), or copy a list of spot names directly on your iPhone.",
       },
       {
         title: "Drop it into Safar Import",
@@ -98,7 +98,7 @@ export const LANDING_PAGES: readonly LandingPageConfig[] = [
       {
         question: "How do I export my saved places from Google Maps?",
         answer:
-          "Visit Google Takeout (takeout.google.com), select Saved, and export your lists as CSV files. You can also share or paste individual Google Maps links straight into Safar on iPhone.",
+          "Visit Google Takeout (takeout.google.com), select Saved, and export your lists as CSV files. You can also share or paste individual Google Maps place links straight into Safar on iPhone.",
       },
       {
         question: "Will importing Google Maps places mix up places I have been with my bucket list?",
